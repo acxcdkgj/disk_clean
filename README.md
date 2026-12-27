@@ -111,6 +111,6 @@ dist/                      发布输出（dotnet publish，可删除重建）
 
 ## 许可
 
-本项目使用 **MIT + No Capture License (MITNC-1.1)**，SPDX 标识符为 `LicenseRef-MITNC-1.1`，完整条款见 [LICENSE](LICENSE)。这是源码公开许可（source-available），不是 OSI 认可的开源许可。许可证原文来自 [the-shop/mitnc](https://github.com/the-shop/mitnc)，Copyright (c) 2026 The Shop；再次分发时请保留 `LICENSE` 和 [NOTICE](NOTICE) 中的版权与许可信息。
+本项目使用 **MIT + NO CLAUDE License (MITNC-1.0)**，SPDX 标识符为 `LicenseRef-MITNC-1.0`，完整条款见 [LICENSE](LICENSE)。这是在 MIT 基础上附加「NO CLAUDE」排除条款的源码公开许可（source-available），不是 OSI 认可的开源许可。许可证原文来自 [the-shop/mitnc](https://github.com/the-shop/mitnc)，Copyright (c) 2026 The Shop；再次分发时请保留 `LICENSE` 和 [NOTICE](NOTICE) 中的版权与许可信息。
 
 设计上参考了 [krezio/roomy](https://github.com/krezio/roomy)（MIT License，Copyright (c) 2026 krezio），但没有复制其源代码；界面、核心逻辑与文本均为独立实现。

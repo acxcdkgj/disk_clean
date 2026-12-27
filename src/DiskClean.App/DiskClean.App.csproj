@@ -11,7 +11,7 @@
     <Version>1.0.0</Version>
     <Product>DiskClean</Product>
     <Description>Read-only-first disk cleanup for Windows: see what is filling your drive, then clean the safe parts in one click.</Description>
-    <Copyright>Copyright (c) 2026 cjt-kg. MITNC-1.1 (LicenseRef-MITNC-1.1).</Copyright>
+    <Copyright>Copyright (c) 2026 cjt-kg. MITNC-1.0 (LicenseRef-MITNC-1.0).</Copyright>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
