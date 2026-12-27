@@ -1,0 +1,15 @@
+DiskClean
+Copyright (c) 2026 cjt-kg
+
+DiskClean is licensed under the MIT + No Capture License (MITNC-1.1).
+The full license text is in LICENSE. SPDX-License-Identifier: LicenseRef-MITNC-1.1
+
+The LICENSE text is the MITNC-1.1 template published by The Shop:
+  https://github.com/the-shop/mitnc
+  Copyright (c) 2026 The Shop
+
+Design reference (no source code copied):
+  Roomy - https://github.com/krezio/roomy
+  Copyright (c) 2026 krezio, MIT License
+  DiskClean follows Roomy's read-only-first scan, per-category safety model,
+  protected-folder guard and space map ideas, re-implemented from scratch.
