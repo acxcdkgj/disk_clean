@@ -8,6 +8,9 @@ The LICENSE text is the MITNC-1.0 template published by The Shop:
   https://github.com/the-shop/mitnc
   Copyright (c) 2026 The Shop
 
+The Rust rewrite on the rust branch (Cargo.toml, crates/diskc-core, crates/diskc-app)
+is part of DiskClean and is distributed under the same license (LicenseRef-MITNC-1.0).
+
 Design reference (no source code copied):
   Roomy - https://github.com/krezio/roomy
   Copyright (c) 2026 krezio, MIT License

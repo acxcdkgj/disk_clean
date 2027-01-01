@@ -2,7 +2,7 @@
 
 **C 盘又快满了？先看清是什么占了空间，再一键清掉安全的部分。**
 
-DiskClean 是一个 Windows 桌面磁盘清理工具（WPF / .NET 9）。它的做法参考了 [Roomy](https://github.com/krezio/roomy)：先用**只读扫描**找出常见的缓存、临时文件和更新残留，用大白话告诉你每一项**是什么、为什么在那、是否安全**，最后由你勾选并确认后才删除。界面上还有一个**空间地图**，可以一层层点进任何文件夹，看看到底是谁占着磁盘。
+DiskClean 是一个 Windows 桌面磁盘清理工具，C# 版本用 WPF / .NET 9 写成；`rust` 分支上另有一份功能等价的 Rust 重写（同一套界面、命令行和安全模型，见下文「Rust 版本（rust 分支）」）。它的做法参考了 [Roomy](https://github.com/krezio/roomy)：先用**只读扫描**找出常见的缓存、临时文件和更新残留，用大白话告诉你每一项**是什么、为什么在那、是否安全**，最后由你勾选并确认后才删除。界面上还有一个**空间地图**，可以一层层点进任何文件夹，看看到底是谁占着磁盘。
 
 ![主界面](docs/shots/01-home.png)
 
@@ -12,7 +12,7 @@ DiskClean 是一个 Windows 桌面磁盘清理工具（WPF / .NET 9）。它的�
 | **完成** | **空间地图** |
 | ![完成](docs/shots/05-done.png) | ![空间地图](docs/shots/06-space-map.png) |
 
-> 以上截图由 `DiskClean.exe --demo --shots <目录>` 用演示数据自动生成，没有读取或删除真实磁盘上的任何内容。
+> 以上截图由 `DiskClean.exe --demo --shots <目录>` 用演示数据自动生成，没有读取或删除真实磁盘上的任何内容。Rust 版本（`diskc.exe --shots <目录>`）生成的是同一组画面，放在 `docs/shots-rust/`。
 
 ## 它会清理什么
 
@@ -82,9 +82,31 @@ dotnet test tests/DiskClean.Tests/DiskClean.Tests.csproj
 
 测试全部在临时沙盒目录里进行（`Sandbox` 自己造了一份假的用户目录、Windows 目录和 ProgramData），**不会碰真实用户文件**，覆盖了：保护规则、只读测量、按年龄删除、目录联接跳过、占用文件跳过、回收站优先清空、重复确认保护、「由你决定」项进回收站/永久删除、空间地图、路径定义、偏好设置和报告输出。
 
+### Rust 版本（rust 分支）
+
+`rust` 分支上有一份功能等价的 Rust 重写，和 C# 代码放在同一个目录里（C# 的 `src/`、`tests/`、`DiskClean.sln` 原样保留，方便对照）。Rust 侧是一个 Cargo 工作区：
+
+- `crates/diskc-core`：核心库（只读扫描、路径守卫、清理、空间分析、报告、演示数据），接口与 C# 的 `DiskClean.Core` 一一对应；
+- `crates/diskc-app`：生成 `diskc.exe`，既是图形界面（eframe/egui，`src/gui/`），也是命令行入口（`src/cli.rs`）。
+
+需要 Rust 稳定版工具链（edition 2024，rustc 1.85 或更新）和 Windows：
+
+```powershell
+cargo test -p diskc-core                        # 核心库测试，全部在临时沙盒目录里进行，不碰真实文件
+cargo build -p diskc-app --release              # 生成 targeteleasediskc.exe
+targeteleasediskc.exe --demo                 # 用演示数据打开界面
+targeteleasediskc.exe --demo --shots shots   # 把 7 张演示截图导出到 shots```
+
+`diskc.exe` 的参数和 `DiskClean.exe` 相同：`--demo`、`--scan-report <文件>`、`--clean <分类> --yes [--permanent] [--report <文件>] [--recycle-review]`、`--space <目录>`、`--help`、`--version`，以及开发用的 `--shots <目录> [--live]`；退出码同样是 `0` 成功、`1` 出错、`2` 参数不对或没有确认。
+
 ## 项目结构
 
 ```text
+Cargo.toml                 Rust 工作区（仅 rust 分支）
+crates/
+  diskc-core/              核心库，对应 DiskClean.Core
+  diskc-app/               diskc.exe：图形界面（src/gui/）与命令行（src/cli.rs）
+docs/shots-rust/           Rust 版本截图（由 diskc.exe --shots 生成）
 src/
   DiskClean.Core/          与界面无关的核心逻辑（可单独测试）
     Guard.cs               受保护路径规则
@@ -113,4 +135,4 @@ dist/                      发布输出（dotnet publish，可删除重建）
 
 本项目使用 **MIT + NO CLAUDE License (MITNC-1.0)**，SPDX 标识符为 `LicenseRef-MITNC-1.0`，完整条款见 [LICENSE](LICENSE)。这是在 MIT 基础上附加「NO CLAUDE」排除条款的源码公开许可（source-available），不是 OSI 认可的开源许可。许可证原文来自 [the-shop/mitnc](https://github.com/the-shop/mitnc)，Copyright (c) 2026 The Shop；再次分发时请保留 `LICENSE` 和 [NOTICE](NOTICE) 中的版权与许可信息。
 
-设计上参考了 [krezio/roomy](https://github.com/krezio/roomy)（MIT License，Copyright (c) 2026 krezio），但没有复制其源代码；界面、核心逻辑与文本均为独立实现。
+设计上参考了 [krezio/roomy](https://github.com/krezio/roomy)（MIT License，Copyright (c) 2026 krezio），但没有复制其源代码；界面、核心逻辑与文本均为独立实现。`rust` 分支上的 Rust 工作区（`Cargo.toml`、`crates/`）属于同一个项目，以同一许可发布，SPDX 标识符同样为 `LicenseRef-MITNC-1.0`。
