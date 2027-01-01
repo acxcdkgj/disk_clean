@@ -97,6 +97,8 @@ cargo build -p diskc-app --release              # 生成 targeteleasediskc.exe
 targeteleasediskc.exe --demo                 # 用演示数据打开界面
 targeteleasediskc.exe --demo --shots shots   # 把 7 张演示截图导出到 shots```
 
+完整的发行说明（包含内容、用法、运行环境、与 C# 版的差异和已知限制）见 [docs/RELEASE-rust.md](docs/RELEASE-rust.md)。
+
 `diskc.exe` 的参数和 `DiskClean.exe` 相同：`--demo`、`--scan-report <文件>`、`--clean <分类> --yes [--permanent] [--report <文件>] [--recycle-review]`、`--space <目录>`、`--help`、`--version`，以及开发用的 `--shots <目录> [--live]`；退出码同样是 `0` 成功、`1` 出错、`2` 参数不对或没有确认。
 
 ## 项目结构
